@@ -252,12 +252,13 @@ nav.nav-links a {
   font-weight: 500;
   color: var(--mute);
   text-decoration: none;
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.75rem;
   border-radius: var(--radius-pill);
   transition: color var(--duration) ease, background-color var(--duration) ease;
   display: inline-flex;
   align-items: center;
   min-height: 36px;
+  white-space: nowrap;
 }
 
 nav.nav-links a:hover {
@@ -341,7 +342,7 @@ nav.nav-links a:hover {
   border-color: var(--ink);
 }
 
-@media (max-width: 820px) {
+@media (max-width: 940px) {
   nav.nav-links {
     display: none;
   }
@@ -882,6 +883,202 @@ nav.nav-links a:hover {
   color: var(--mute);
   font-size: 0.95rem;
   user-select: none;
+}
+
+/* --- Section: Stays --- */
+.stays-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+}
+
+.stay-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stay-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ink-secondary);
+}
+
+.stay-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stay-num-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-blue-soft);
+  color: var(--accent-blue);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.stay-day-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.26rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--duration) ease, color var(--duration) ease;
+}
+
+.stay-day-link:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.stay-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.15;
+  margin: 0 0 0.25rem 0;
+  color: var(--ink);
+}
+
+.stay-type {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  margin: 0 0 0.55rem 0;
+}
+
+.stay-location {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  margin: 0 0 0.45rem 0;
+  line-height: 1.4;
+}
+
+.stay-desc {
+  font-size: 0.9rem;
+  color: var(--mute);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.stay-card-footer {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.btn-stay-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 38px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-stay-map:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.stay-map-pending {
+  font-size: 0.82rem;
+  color: var(--mute);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Day-by-Day Stay Detail Box (Shown when Day Expands) */
+.day-stay-box {
+  margin: 0.85rem 0 0.95rem 0;
+  padding: 1rem 1.15rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+}
+
+.day-stay-info {
+  flex: 1 1 240px;
+}
+
+.day-stay-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-blue);
+  margin-bottom: 0.25rem;
+}
+
+.day-stay-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  line-height: 1.2;
+  color: var(--ink);
+  margin: 0 0 0.25rem 0;
+}
+
+.day-stay-meta {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.day-stay-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.day-stay-all-link {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.day-stay-all-link:hover {
+  text-decoration: underline;
 }
 
 /* --- Section 5.2: Day by Day Accordion --- */

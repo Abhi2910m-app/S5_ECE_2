@@ -63,6 +63,74 @@ const slides = [
 ];
 
 // =============================================================================
+// 1B. STAYS DATA (Single Source of Truth for #stays & Day-by-Day Accordions)
+// =============================================================================
+const staysData = [
+  {
+    id: "jaisalmer",
+    stayNumber: "Stay 01",
+    dayIndex: 2,
+    dayLabel: "Day 3",
+    city: "Jaisalmer",
+    name: "Jaisalmer Desert Camp",
+    type: "Luxury Desert Camp · Quad Sharing",
+    locationNote: "Sam Sand Dunes area, Jaisalmer, Rajasthan",
+    highlights: "Check in by 12:00 for pool party, camel & sunset jeep safari, folk music, campfire and gala dinner.",
+    mapUrl: ""
+  },
+  {
+    id: "manali",
+    stayNumber: "Stay 02",
+    dayIndex: 5,
+    dayLabel: "Day 6",
+    city: "Manali",
+    name: "Hotel in Manali",
+    type: "Mountain Hotel · Quad Sharing",
+    locationNote: "Manali, Himachal Pradesh",
+    highlights: "Check-in after Kullu arrival; visit Hadimba Temple, Tibetan Monastery and Mall Road before dinner at the hotel.",
+    mapUrl: ""
+  },
+  {
+    id: "kasol",
+    stayNumber: "Stay 03",
+    dayIndex: 6,
+    dayLabel: "Day 7",
+    city: "Kasol",
+    name: "Kasol Riverside Camp",
+    type: "Riverside Camp · Quad Sharing",
+    locationNote: "Parvati Riverbank, Kasol, Himachal Pradesh",
+    highlights: "Camp by the river with evening campfire & barbecue; main luggage room is kept here during the Grahan trek.",
+    mapUrl: ""
+  },
+  {
+    id: "grahan",
+    stayNumber: "Stay 04",
+    dayIndex: 7,
+    dayLabel: "Day 8",
+    city: "Grahan",
+    name: "Grahan Village Homestay",
+    type: "Village Homestay · Quad Sharing",
+    locationNote: "Grahan Village (2,300 m) · 7 km off-road + 500 m walk from Kasol",
+    highlights: "Authentic Himalayan village homestay with lunch, trek to Silukutty Waterfall, Pulgi village & evening bonfire.",
+    mapUrl: ""
+  },
+  {
+    id: "delhi",
+    stayNumber: "Stay 05",
+    dayIndex: 9,
+    dayLabel: "Day 10",
+    city: "Delhi",
+    name: "Hotel in Delhi",
+    type: "City Hotel · Quad Sharing",
+    locationNote: "New Delhi (morning freshen-up + overnight stay)",
+    highlights: "Base for Qutub Minar, Lotus Temple, Sarojini Market, Jama Masjid and next-morning departure to Agra.",
+    mapUrl: ""
+  }
+];
+
+const staysById = Object.fromEntries(staysData.map((s) => [s.id, s]));
+
+// =============================================================================
 // 2. DAY BY DAY ITINERARY DATA
 // =============================================================================
 const daysData = [
@@ -97,6 +165,7 @@ const daysData = [
     dayLabel: "Day 3",
     title: "Jaisalmer, into the dunes",
     tag: "Rajasthan",
+    stayId: "jaisalmer",
     meta: "Stay 1: luxury desert camp on the dunes, arrive by 12:00",
     bullets: [
       "Transfer to the camp, check in and enjoy the pool party.",
@@ -138,6 +207,7 @@ const daysData = [
     dayLabel: "Day 6",
     title: "Manali",
     tag: "Himachal",
+    stayId: "manali",
     meta: "Stay 2: hotel in Manali; Kullu to Manali 40 km, 1.5 hrs",
     bullets: [
       "Arrive in Kullu by morning and have breakfast.",
@@ -153,6 +223,7 @@ const daysData = [
     dayLabel: "Day 7",
     title: "Manali to Kasol",
     tag: "Himachal",
+    stayId: "kasol",
     meta: "Stay 3: riverside camp, Kasol; Manali to Kasol 75 km, 2.5 hrs",
     bullets: [
       "Check out after breakfast.",
@@ -168,6 +239,7 @@ const daysData = [
     dayLabel: "Day 8",
     title: "Grahan",
     tag: "Himachal",
+    stayId: "grahan",
     meta: "Stay 4: village homestay; Kasol to Grahan, 7 km off-road plus a 500 m walk",
     bullets: [
       "Check out after breakfast; big bags stay in the luggage room at Kasol.",
@@ -198,6 +270,7 @@ const daysData = [
     dayLabel: "Day 10",
     title: "Delhi",
     tag: "Delhi",
+    stayId: "delhi",
     meta: "Stay 5: hotel in Delhi",
     bullets: [
       "Reach Delhi by morning; freshen up and have breakfast (rooms are limited at that hour).",
@@ -239,16 +312,68 @@ const daysData = [
 ];
 
 // =============================================================================
-// 3. DAY BY DAY ACCORDION RENDERER
+// 3. STAYS & DAY BY DAY ACCORDION RENDERERS
 // =============================================================================
+function renderStayActionHtml(stay) {
+  if (stay.mapUrl) {
+    return `<a class="btn-stay-map" href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">Open in Google Maps &#8599;</a>`;
+  }
+  return `<span class="stay-map-pending">&#128205; Google Maps link coming soon</span>`;
+}
+
+function renderStays() {
+  const container = document.getElementById("stays-container");
+  if (!container) return;
+
+  container.innerHTML = staysData.map((s) => `
+    <article class="stay-card" id="stay-${s.id}">
+      <div>
+        <div class="stay-card-top">
+          <span class="stay-num-badge">${s.stayNumber}</span>
+          <a class="stay-day-link" href="#day-card-${s.dayIndex}" data-open-day="${s.dayIndex}">${s.dayLabel} &#8628;</a>
+        </div>
+        <h3>${s.name}</h3>
+        <p class="stay-type">${s.type}</p>
+        <p class="stay-location">${s.locationNote}</p>
+        <p class="stay-desc">${s.highlights}</p>
+      </div>
+      <div class="stay-card-footer">
+        ${renderStayActionHtml(s)}
+      </div>
+    </article>
+  `).join("");
+
+  container.querySelectorAll("[data-open-day]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const idx = link.getAttribute("data-open-day");
+      const dayEl = document.getElementById(`day-card-${idx}`);
+      if (dayEl) {
+        dayEl.open = true;
+      }
+    });
+  });
+}
+
 function renderItinerary() {
   const container = document.getElementById("days-container");
   if (!container) return;
 
-  const mealLabels = ["Breakfast", "Lunch", "Dinner"];
-
-  const html = daysData.map((d) => {
+  const html = daysData.map((d, idx) => {
     const bulletsHtml = d.bullets.map((b) => `<li>${b}</li>`).join("");
+    const stay = d.stayId ? staysById[d.stayId] : null;
+    const stayHtml = stay ? `
+      <div class="day-stay-box">
+        <div class="day-stay-info">
+          <div class="day-stay-eyebrow">&#128719; Overnight Stay &middot; ${stay.stayNumber}</div>
+          <h4 class="day-stay-title">${stay.name} (${stay.city})</h4>
+          <p class="day-stay-meta">${stay.type} &mdash; ${stay.locationNote}</p>
+        </div>
+        <div class="day-stay-actions">
+          ${renderStayActionHtml(stay)}
+          <a class="day-stay-all-link" href="#stay-${stay.id}">All stays &uarr;</a>
+        </div>
+      </div>
+    ` : "";
 
     const mealChipsHtml = [
       { name: "Breakfast", included: d.meals.breakfast },
@@ -261,7 +386,7 @@ function renderItinerary() {
     }).join("");
 
     return `
-      <details class="day-accordion">
+      <details class="day-accordion" id="day-card-${idx}">
         <summary>
           <span class="day-num">${d.dayLabel}</span>
           <span class="day-title">${d.title}</span>
@@ -273,6 +398,7 @@ function renderItinerary() {
             ${bulletsHtml}
           </ul>
           <div class="info-box">${d.meta}</div>
+          ${stayHtml}
           <p class="tip-box"><b>Good to know:</b> ${d.tip}</p>
           <div class="meal-chips" aria-label="Meals included">
             ${mealChipsHtml}
@@ -577,6 +703,7 @@ function initThemeToggle() {
 // 7. DOM CONTENT LOADED ENTRY POINT
 // =============================================================================
 document.addEventListener("DOMContentLoaded", () => {
+  renderStays();
   renderItinerary();
   initDestinationSlider();
   initNavigationMenu();
