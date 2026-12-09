@@ -144,11 +144,12 @@ const staysData = [
     dayIndex: 9,
     dayLabel: "Day 10",
     city: "Delhi",
-    name: "Hotel in Delhi",
-    type: "City Hotel · Quad Sharing",
+    name: "The Pearl — A Royal Residency",
+    type: "City Hotel · Superior Rooms · Quad Sharing",
     locationNote: "New Delhi (morning freshen-up + overnight stay)",
     highlights: "Base for Qutub Minar, Lotus Temple, Sarojini Market, Jama Masjid and next-morning departure to Agra.",
-    mapUrl: ""
+    websiteUrl: "https://www.hotelthepearl.in/",
+    mapUrl: "https://www.google.co.in/maps/place/The+Pearl-A+Royal+Residency/@28.6456447,77.1811518,17z/data=!3m1!4b1!4m9!3m8!1s0x390d0298320463cf:0xb596eb81cbcd6f01!5m2!4m1!1i2!8m2!3d28.6456447!4d77.1837267!16s%2Fg%2F1tf_lplc?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
   }
 ];
 
