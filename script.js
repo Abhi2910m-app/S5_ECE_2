@@ -72,11 +72,16 @@ const staysData = [
     dayIndex: 2,
     dayLabel: "Day 3",
     city: "Jaisalmer",
-    name: "Jaisalmer Desert Camp",
+    name: "Rojani Resort — A Luxury of Desert",
     type: "Luxury Desert Camp · Quad Sharing",
-    locationNote: "Sam Sand Dunes area, Jaisalmer, Rajasthan",
+    locationNote: "Jaisalmer - Sam - Dhanana Rd, Sam, Rajasthan 345001",
     highlights: "Check in by 12:00 for pool party, camel & sunset jeep safari, folk music, campfire and gala dinner.",
-    mapUrl: "https://maps.app.goo.gl/eu9wd2rCMiXgqQUf8?g_st=aw"
+    photos: [
+      "images/rojani-1.jpg",
+      "images/rojani-2.jpg",
+      "images/rojani-3.jpg"
+    ],
+    mapUrl: "https://www.google.co.in/maps/place/Rojani+Resort+A+luxury+of+desert/@26.8384111,70.5296631,15z/data=!3m1!4b1!4m9!3m8!1s0x3947dc1395555555:0x9d173759a3b203ac!5m2!4m1!1i2!8m2!3d26.8384115!4d70.5399414!16s%2Fg%2F11g8bwqd3d?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
   },
   {
     id: "manali",
