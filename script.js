@@ -76,7 +76,7 @@ const staysData = [
     type: "Luxury Desert Camp · Quad Sharing",
     locationNote: "Sam Sand Dunes area, Jaisalmer, Rajasthan",
     highlights: "Check in by 12:00 for pool party, camel & sunset jeep safari, folk music, campfire and gala dinner.",
-    mapUrl: ""
+    mapUrl: "https://maps.app.goo.gl/TTSYpYPFB5UR4F4D6"
   },
   {
     id: "manali",
@@ -316,9 +316,17 @@ const daysData = [
 // =============================================================================
 function renderStayActionHtml(stay) {
   if (stay.mapUrl) {
-    return `<a class="btn-stay-map" href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">Open in Google Maps &#8599;</a>`;
+    return `<a class="btn-stay-map" href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">&#128205; Tap to open in Google Maps &#8599;</a>`;
   }
   return `<span class="stay-map-pending">&#128205; Google Maps link coming soon</span>`;
+}
+
+function renderStayPhotosHtml(stay, compact = false) {
+  if (!Array.isArray(stay.photos) || stay.photos.length === 0) return "";
+  const imgs = stay.photos.slice(0, 3).map((src, i) =>
+    `<img src="${src}" alt="${stay.name} photo ${i + 1}" loading="lazy">`
+  ).join("");
+  return `<div class="${compact ? "day-stay-thumbs" : "stay-photos-grid"}">${imgs}</div>`;
 }
 
 function renderStays() {
@@ -336,6 +344,7 @@ function renderStays() {
         <p class="stay-type">${s.type}</p>
         <p class="stay-location">${s.locationNote}</p>
         <p class="stay-desc">${s.highlights}</p>
+        ${renderStayPhotosHtml(s, false)}
       </div>
       <div class="stay-card-footer">
         ${renderStayActionHtml(s)}
@@ -367,6 +376,7 @@ function renderItinerary() {
           <div class="day-stay-eyebrow">&#128719; Overnight Stay &middot; ${stay.stayNumber}</div>
           <h4 class="day-stay-title">${stay.name} (${stay.city})</h4>
           <p class="day-stay-meta">${stay.type} &mdash; ${stay.locationNote}</p>
+          ${renderStayPhotosHtml(stay, true)}
         </div>
         <div class="day-stay-actions">
           ${renderStayActionHtml(stay)}
