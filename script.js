@@ -81,6 +81,7 @@ const staysData = [
       "images/rojani-2.jpg",
       "images/rojani-3.jpg"
     ],
+    websiteUrl: "https://www.rojaniresort.com/",
     mapUrl: "https://www.google.co.in/maps/place/Rojani+Resort+A+luxury+of+desert/@26.8384111,70.5296631,15z/data=!3m1!4b1!4m9!3m8!1s0x3947dc1395555555:0x9d173759a3b203ac!5m2!4m1!1i2!8m2!3d26.8384115!4d70.5399414!16s%2Fg%2F11g8bwqd3d?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
   },
   {
@@ -320,8 +321,15 @@ const daysData = [
 // 3. STAYS & DAY BY DAY ACCORDION RENDERERS
 // =============================================================================
 function renderStayActionHtml(stay) {
+  const parts = [];
   if (stay.mapUrl) {
-    return `<a class="btn-stay-map" href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">&#128205; Tap to open in Google Maps &#8599;</a>`;
+    parts.push(`<a class="btn-stay-map" href="${stay.mapUrl}" target="_blank" rel="noopener noreferrer">&#128205; Tap to open in Google Maps &#8599;</a>`);
+  }
+  if (stay.websiteUrl) {
+    parts.push(`<a class="btn-stay-website" href="${stay.websiteUrl}" target="_blank" rel="noopener noreferrer">&#127760; Official Website &#8599;</a>`);
+  }
+  if (parts.length > 0) {
+    return parts.join("");
   }
   return `<span class="stay-map-pending">&#128205; Google Maps link coming soon</span>`;
 }
