@@ -90,11 +90,17 @@ const staysData = [
     dayIndex: 5,
     dayLabel: "Day 6",
     city: "Manali",
-    name: "Hotel in Manali",
-    type: "Mountain Hotel · Quad Sharing",
-    locationNote: "Manali, Himachal Pradesh",
+    name: "Apple Bud Chalet (Apple Bud Cottages & Hotel)",
+    type: "Mountain Hotel · Grandeur Rooms · Quad Sharing",
+    locationNote: "Kanyal Rd, Rangri, Simsa Village, Manali, Himachal Pradesh 175131",
     highlights: "Check-in after Kullu arrival; visit Hadimba Temple, Tibetan Monastery and Mall Road before dinner at the hotel.",
-    mapUrl: ""
+    photos: [
+      "images/manali-1.jpg",
+      "images/manali-2.jpg",
+      "images/manali-3.jpg"
+    ],
+    websiteUrl: "https://www.applebudcottagesandhotel.com/",
+    mapUrl: "https://www.google.co.in/maps/place/Apple+Bud+Chalet+(A+Unit+of+Apple+Bud+Cottages+%26+Hotel+Manali)/@32.221622,77.1886796,17z/data=!3m1!4b1!4m9!3m8!1s0x39048806ccbb0e8f:0x8b280383fd7fc502!5m2!4m1!1i2!8m2!3d32.221622!4d77.1886796!16s%2Fg%2F12hrzj999?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
   },
   {
     id: "kasol",
@@ -102,11 +108,17 @@ const staysData = [
     dayIndex: 6,
     dayLabel: "Day 7",
     city: "Kasol",
-    name: "Kasol Riverside Camp",
-    type: "Riverside Camp · Quad Sharing",
-    locationNote: "Parvati Riverbank, Kasol, Himachal Pradesh",
+    name: "Himtrek Riverside Camps, Kasol",
+    type: "Riverside Camp · Alpine Tents · Quad Sharing",
+    locationNote: "Hurludhar, Manikaran Rd (Parvati Riverbank), Kasol, Himachal Pradesh 175105",
     highlights: "Camp by the river with evening campfire & barbecue; main luggage room is kept here during the Grahan trek.",
-    mapUrl: ""
+    photos: [
+      "images/kasol-1.jpg",
+      "images/kasol-2.jpg",
+      "images/kasol-3.jpg"
+    ],
+    websiteUrl: "https://himtrekstays.com/st_hotel/himtrek-riverside-camps-kasol/",
+    mapUrl: "https://www.google.co.in/maps/place/Himtrek+riverside+Camps,+Kasol/@32.0093169,77.294048,17z/data=!4m21!1m11!3m10!1s0x390487d73208784d:0xe522001d2b5e65e9!2sHimtrek+riverside+Camps,+Kasol!5m2!4m1!1i2!8m2!3d32.0093169!4d77.294048!10e1!16s%2Fg%2F11df0p_xn3!3m8!1s0x390487d73208784d:0xe522001d2b5e65e9!5m2!4m1!1i2!8m2!3d32.0093169!4d77.294048!16s%2Fg%2F11df0p_xn3?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
   },
   {
     id: "grahan",
