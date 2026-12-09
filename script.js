@@ -76,7 +76,7 @@ const staysData = [
     type: "Luxury Desert Camp · Quad Sharing",
     locationNote: "Sam Sand Dunes area, Jaisalmer, Rajasthan",
     highlights: "Check in by 12:00 for pool party, camel & sunset jeep safari, folk music, campfire and gala dinner.",
-    mapUrl: "https://maps.app.goo.gl/TTSYpYPFB5UR4F4D6"
+    mapUrl: "https://maps.app.goo.gl/eu9wd2rCMiXgqQUf8?g_st=aw"
   },
   {
     id: "manali",
