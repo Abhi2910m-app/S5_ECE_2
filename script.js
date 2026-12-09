@@ -126,11 +126,17 @@ const staysData = [
     dayIndex: 7,
     dayLabel: "Day 8",
     city: "Grahan",
-    name: "Grahan Village Homestay",
+    name: "Krishna Homestay, Grahan",
     type: "Village Homestay · Quad Sharing",
     locationNote: "Grahan Village (2,300 m) · 7 km off-road + 500 m walk from Kasol",
-    highlights: "Authentic Himalayan village homestay with lunch, trek to Silukutty Waterfall, Pulgi village & evening bonfire.",
-    mapUrl: ""
+    highlights: "Authentic Himalayan village homestay with mountain-view lounge, dining hall, lunch, Silukutty trek & bonfire.",
+    photos: [
+      "images/grahan-1.jpg",
+      "images/grahan-2.jpg",
+      "images/grahan-3.jpg"
+    ],
+    mapUrl: "",
+    noLinksLabel: "Remote mountain village stay · Guided walk from off-road drop"
   },
   {
     id: "delhi",
@@ -342,6 +348,9 @@ function renderStayActionHtml(stay) {
   }
   if (parts.length > 0) {
     return parts.join("");
+  }
+  if (stay.noLinksLabel) {
+    return `<span class="stay-map-pending">&#127956;&#65039; ${stay.noLinksLabel}</span>`;
   }
   return `<span class="stay-map-pending">&#128205; Google Maps link coming soon</span>`;
 }
