@@ -146,8 +146,13 @@ const staysData = [
     city: "Delhi",
     name: "The Pearl — A Royal Residency",
     type: "City Hotel · Superior Rooms · Quad Sharing",
-    locationNote: "New Delhi (morning freshen-up + overnight stay)",
+    locationNote: "Block 7A, 7A/43 Opp Chanana Market Circle, WEA, Karol Bagh, New Delhi 110005",
     highlights: "Base for Qutub Minar, Lotus Temple, Sarojini Market, Jama Masjid and next-morning departure to Agra.",
+    photos: [
+      "images/delhi-1.jpg",
+      "images/delhi-2.jpg",
+      "images/delhi-3.jpg"
+    ],
     websiteUrl: "https://www.hotelthepearl.in/",
     mapUrl: "https://www.google.co.in/maps/place/The+Pearl-A+Royal+Residency/@28.6456447,77.1811518,17z/data=!3m1!4b1!4m9!3m8!1s0x390d0298320463cf:0xb596eb81cbcd6f01!5m2!4m1!1i2!8m2!3d28.6456447!4d77.1837267!16s%2Fg%2F1tf_lplc?entry=ttu&g_ep=EgoyMDI2MTIwNy4wIKXMDSoASAFQAw%3D%3D"
   }
