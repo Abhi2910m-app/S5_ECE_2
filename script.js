@@ -168,10 +168,10 @@ const daysData = [
     dayLabel: "Day 1",
     title: "Kozhikode to Ahmedabad",
     tag: "On the rails",
-    meta: "Train: TVCN–SGNR Express 16312, Kozhikode 00:15 (Day 1) to Ahmedabad Jn 06:40 (Day 2), night on board",
+    meta: "Train: 16336 Gandhidham Express · Wed, 20 Jan 2027 · Kozhikode 00:10 (Day 1) to Ahmedabad Jn 06:40 (Day 2) · Est. 30h 29m, night on board",
     bullets: [
-      "Report at Kozhikode in good time; tickets are booked and confirmed for the whole group.",
-      "A full day on board up the Konkan coast; keep belongings secure."
+      "Report at Kozhikode in good time; tickets for 16336 Gandhidham Express are booked and confirmed for the whole group.",
+      "Est. 30h 29m journey up the Konkan coast; keep belongings secure."
     ],
     tip: "Pack for the berth, not the suitcase: keep a small bag with toiletries, a blanket or shawl, snacks and regular medication; the rest goes under the berth.",
     meals: { breakfast: false, lunch: false, dinner: false }
@@ -180,13 +180,13 @@ const daysData = [
     dayLabel: "Day 2",
     title: "Ahmedabad",
     tag: "Gujarat",
-    meta: "Train: SBIB–JSM Express 20492, Sabarmati 22:05 to Jaisalmer 11:50 (Day 3), night on board",
+    meta: "Train: 20492 SBIB JSM Superfast Express · Thu, 21 Jan 2027 · Sabarmati BG 22:05 to Jaisalmer 11:50 (Day 3) · Est. 13h 45m, night on board",
     bullets: [
       "Arrive at Ahmedabad Jn at 06:40 and check in to the hotel to freshen up.",
       "Morning: industrial visit.",
       "Sabarmati Ashram, the Gandhis’ home from 1917 to 1930.",
       "Adalaj Stepwell, five storeys cut into the earth in 1499 by Queen Rudabai, 18 km from the city.",
-      "Sabarmati Riverfront promenades and gardens, then board the train at 22:05."
+      "Sabarmati Riverfront promenades and gardens, then board 20492 SBIB JSM Superfast Express at Sabarmati BG (22:05)."
     ],
     tip: "Today is a full day between two trains; keep what you need for the day and the next night in one small bag.",
     meals: { breakfast: true, lunch: false, dinner: true }
@@ -210,7 +210,7 @@ const daysData = [
     dayLabel: "Day 4",
     title: "Jaisalmer, the Golden City",
     tag: "Rajasthan",
-    meta: "Train: Runicha Express 14088, Jaisalmer 19:00 to Delhi Cantt 09:34 (Day 5), night on board",
+    meta: "Train: 14088 Runicha Express · Sat, 23 Jan 2027 · Jaisalmer 19:00 to Delhi Cantt 09:34 (Day 5) · Est. 14h 34m, night on board",
     bullets: [
       "Check out of the camp after breakfast.",
       "Kuldhara, the abandoned village on the edge of the desert.",
@@ -330,11 +330,11 @@ const daysData = [
     dayLabel: "Days 12–14",
     title: "Delhi to Kozhikode",
     tag: "On the rails",
-    meta: "Train: Mangla Lakshadweep Express 12618, Hazrat Nizamuddin 05:35 (Day 12) to Kozhikode 03:32 (Day 14), two nights on board",
+    meta: "Train: 12618 Mangladweep Express (Mangala Lakshadweep Exp) · Sun, 31 Jan 2027 · Hazrat Nizamuddin Jn 05:35 (Day 12) to Kozhikode 02:02 (Day 14) · Est. 44h 27m, two nights on board",
     bullets: [
-      "Board at 05:35 on Day 12.",
-      "Day 13 on board, south through the length of the country.",
-      "Arrive at 03:32 on Day 14. The tour ends."
+      "Board 12618 Mangladweep Express at Hazrat Nizamuddin Jn at 05:35 on Day 12 (Sun, 31 Jan 2027).",
+      "Day 13 on board, south through the length of the country (Est. 44h 27m total journey).",
+      "Arrive at Kozhikode at 02:02 on Day 14. The tour ends."
     ],
     tip: "Thank you for travelling with Voyage Adventures.",
     meals: { breakfast: false, lunch: false, dinner: false }
